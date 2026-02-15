@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output (server bundle produced by `astro build`)
+dist/
+
+# Astro cache and generated types
+.astro/
+
+# AI agents
+.claude/
+
+# Editor and OS local files
+.vscode/
