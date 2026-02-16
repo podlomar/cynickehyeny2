@@ -1,11 +1,26 @@
 import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
 
+export const authors = sqliteTable('authors', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  bio: text('bio'),
+  avatar: text('avatar'),
+  passwordHash: text('password_hash').notNull(),
+});
+
+export const sessions = sqliteTable('sessions', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => authors.id),
+  expiresAt: integer('expires_at').notNull(),
+});
+
 export const articles = sqliteTable('articles', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   slug: text('slug').notNull().unique(),
   title: text('title').notNull(),
   lead: text('lead'),
-  author: text('author'),
+  authorId: text('author_id').references(() => authors.id),
   category: text('category'),
   tags: text('tags', { mode: 'json' }).$type<string[]>().default([]),
   draft: integer('draft', { mode: 'boolean' }).notNull().default(true),
