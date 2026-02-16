@@ -14,6 +14,7 @@ export async function listArticles() {
       lead: articles.lead,
       authorName: authors.name,
       publishedAt: articles.publishedAt,
+      coverImage: articles.coverImage,
     })
     .from(articles)
     .leftJoin(authors, eq(articles.authorId, authors.id))

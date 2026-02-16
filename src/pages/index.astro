@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { listArticles } from "../lib/articles";
+import { marked } from "marked";
 
 const articles = await listArticles();
 ---
@@ -12,13 +13,21 @@ const articles = await listArticles();
       articles.map((a) => (
         <li class="article-card">
           <a href={`/clanky/${a.slug}`}>
-            <h2>{a.title}</h2>
-            {a.lead && <p>{a.lead}</p>}
-            {a.publishedAt && (
-              <time datetime={a.publishedAt}>
-                {new Date(a.publishedAt).toLocaleDateString("cs-CZ")}
-              </time>
+            {a.coverImage && (
+              <img src={a.coverImage} alt={a.title} class="article-cover" />
             )}
+            <div class="article-content">
+              <h2>{a.title}</h2>
+              {a.lead && <div class="article-lead" set:html={marked.parseInline(a.lead)} />}
+              <div class="article-meta">
+                {a.authorName && <span>{a.authorName}</span>}
+                {a.publishedAt && (
+                  <time datetime={a.publishedAt}>
+                    {new Date(a.publishedAt).toLocaleDateString("cs-CZ")}
+                  </time>
+                )}
+              </div>
+            </div>
           </a>
         </li>
       ))
@@ -36,8 +45,8 @@ const articles = await listArticles();
 
   .article-list {
     list-style: none;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
   }
 
@@ -45,7 +54,7 @@ const articles = await listArticles();
     background: var(--bg-surface);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 1.5rem;
+    overflow: hidden;
     transition: border-color 0.2s;
   }
 
@@ -56,24 +65,57 @@ const articles = await listArticles();
   .article-card a {
     text-decoration: none;
     color: inherit;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-cover {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  .article-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 
   .article-card h2 {
     font-family: var(--font-heading);
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     color: var(--accent);
     margin-bottom: 0.5rem;
     line-height: 1.3;
   }
 
-  .article-card p {
+  .article-lead {
     color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  .article-card time {
+  .article-lead :global(a) {
+    color: var(--text-muted);
+    text-decoration: underline;
+  }
+
+  .article-meta {
+    display: flex;
+    gap: 1rem;
     color: var(--text-muted);
     font-size: 0.8rem;
+    margin-top: auto;
+  }
+
+  @media (max-width: 600px) {
+    .article-list {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
