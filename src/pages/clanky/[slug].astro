@@ -26,7 +26,7 @@ const htmlContent = await getArticleContent(article.folderPath, article.slug);
             {new Date(article.publishedAt).toLocaleDateString("cs-CZ")}
           </time>
         )}
-        {article.author && <span>{article.author}</span>}
+        {article.authorName && <span>{article.authorName}</span>}
         {article.readingTime && <span>{article.readingTime} min čtení</span>}
       </div>
     </div>
