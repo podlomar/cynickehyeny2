@@ -14,8 +14,8 @@ const htmlContent = await getArticleContent(article.folderPath, article.slug);
 
 <Base
   title={article.title}
-  description={article.metaDescription ?? article.brief}
-  ogImage={article.ogImage}
+  description={article.lead}
+  ogImage={article.leadImage}
 >
   <article>
     <div class="article-header">

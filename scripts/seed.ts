@@ -8,7 +8,8 @@ const db = drizzle(sqlite);
 db.insert(articles).values({
   slug: 'prvni-clanek',
   title: 'Vítejte na blogu Cynické hyeny',
-  brief: 'Úvodní článek blogu – co vás čeká a nemine.',
+  lead: 'Úvodní článek blogu – co vás čeká a nemine.',
+  newsletter: 'full' as const,
   author: 'Redakce',
   category: 'blog',
   tags: ['blog', 'úvod'],
