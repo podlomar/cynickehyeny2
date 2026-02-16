@@ -1,6 +1,61 @@
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { authors, articles } from '../src/db/schema';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+
+interface Post {
+  title: string;
+  status: string;
+  user_created: string;
+  date_created: string;
+  lead: string;
+  body: string;
+  date_published: string | null;
+  newsletter: string | null;
+  order_in_newsletter: number | null;
+  image: { filename_disk: string } | null;
+}
+
+const USER_MAP: Record<string, string> = {
+  '148e5b76-7ed4-4521-8d8e-d1874f87d42c': 'peta',
+  '4482bcbf-bb67-4a18-8c89-0d98745fe4eb': 'lenka',
+  '4a9f9341-20bf-4a86-8e8b-7ecdfc5ced40': 'martin',
+  '905e91a5-c17d-4c2e-9038-7a93db7a2335': 'flad',
+  '91b5139f-5e0f-4d4e-bc2c-fc31ec0525b7': 'petr',
+};
+
+function slugify(text: string): string {
+  const map: Record<string, string> = {
+    á: 'a', č: 'c', ď: 'd', é: 'e', ě: 'e', í: 'i', ň: 'n',
+    ó: 'o', ř: 'r', š: 's', ť: 't', ú: 'u', ů: 'u', ý: 'y', ž: 'z',
+    Á: 'a', Č: 'c', Ď: 'd', É: 'e', Ě: 'e', Í: 'i', Ň: 'n',
+    Ó: 'o', Ř: 'r', Š: 's', Ť: 't', Ú: 'u', Ů: 'u', Ý: 'y', Ž: 'z',
+  };
+
+  return text
+    .split('')
+    .map((ch) => map[ch] ?? ch)
+    .join('')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function estimateReadingTime(body: string): number {
+  const words = body.trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+function detectCoverImage(slug: string): string | null {
+  const dir = path.join(process.cwd(), 'data', 'articles', slug);
+  for (const ext of ['.jpg', '.jpeg', '.png', '.webp']) {
+    if (fs.existsSync(path.join(dir, `lead${ext}`))) {
+      return `/assets/articles/${slug}/lead${ext}`;
+    }
+  }
+  return null;
+}
 
 const sqlite = new Database('data/db.sqlite');
 const db = drizzle(sqlite);
@@ -48,16 +103,29 @@ db.insert(authors).values([
   },
 ]).run();
 
-db.insert(articles).values({
-  slug: 'prvni-clanek',
-  title: 'Vítejte na blogu Cynické hyeny',
-  lead: 'Úvodní článek blogu – co vás čeká a nemine.',
-  newsletter: 'full' as const,
-  authorId: 'lenka',
-  draft: false,
-  publishedAt: '2026-02-15T00:00:00Z',
-  readingTime: 1,
-}).run();
+const posts: Post[] = JSON.parse(fs.readFileSync('data/posts.json', 'utf-8'));
+const published = posts
+  .filter((p) => p.status === 'published' && p.body)
+  .sort((a, b) => new Date(b.date_published!).getTime() - new Date(a.date_published!).getTime());
 
-console.log('Seed complete.');
+const first10 = published.slice(0, 10);
+
+db.insert(articles).values(
+  first10.map((post) => {
+    const slug = slugify(post.title);
+    return {
+      slug,
+      title: post.title,
+      lead: post.lead || null,
+      authorId: USER_MAP[post.user_created] ?? null,
+      draft: false,
+      publishedAt: post.date_published,
+      coverImage: detectCoverImage(slug),
+      newsletter: (post.newsletter ? 'full' : 'none') as 'full' | 'none',
+      readingTime: estimateReadingTime(post.body),
+    };
+  }),
+).run();
+
+console.log(`Seed complete. Inserted ${first10.length} articles.`);
 sqlite.close();
