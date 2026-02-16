@@ -1,13 +1,7 @@
 import type { APIRoute } from 'astro';
+import { getMimeType } from '../../../lib/mime';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-
-const MIME_TYPES: Record<string, string> = {
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-};
 
 export const GET: APIRoute = async ({ params }) => {
   const { id } = params;
@@ -22,10 +16,9 @@ export const GET: APIRoute = async ({ params }) => {
 
   try {
     const data = await fs.readFile(filePath);
-    const ext = path.extname(filePath).toLowerCase();
     return new Response(data, {
       headers: {
-        'Content-Type': MIME_TYPES[ext] ?? 'application/octet-stream',
+        'Content-Type': getMimeType(path.extname(filePath)),
         'Cache-Control': 'public, max-age=86400',
       },
     });

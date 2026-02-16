@@ -51,7 +51,7 @@ export async function getArticleContent(folderPath: string, slug: string): Promi
   // Rewrite relative image paths to the asset-serving API route
   markdown = markdown.replace(
     /!\[([^\]]*)\]\(\.?\/?([^)]+)\)/g,
-    `![$1](/api/articles/${slug}/assets/$2)`,
+    `![$1](/assets/articles/${slug}/$2)`,
   );
 
   return marked(markdown);
