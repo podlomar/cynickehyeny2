@@ -15,13 +15,25 @@ const { title, description, ogImage } = Astro.props;
     <title>{title} | Cynické hyeny</title>
     {description && <meta name="description" content={description} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="stylesheet" href="/styles/global.css" />
   </head>
   <body>
-    <header>
-      <nav><a href="/">Cynické hyeny</a></nav>
+    <div class="banner">
+      <a href="/">
+        <img src="/img/banner-dark.jpg" alt="Cynické hyeny — noční panorama města" />
+      </a>
+    </div>
+    <header class="site-header">
+      <nav>
+        <a href="/" class="site-title">Cynické hyeny</a>
+        <span class="site-tagline">Satira bez záchranné sítě</span>
+      </nav>
     </header>
     <main>
       <slot />
     </main>
+    <footer class="site-footer">
+      Jakákoliv podobnost se skutečností je čistě úmyslná.
+    </footer>
   </body>
 </html>

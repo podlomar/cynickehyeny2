@@ -6,11 +6,11 @@ const articles = await listArticles();
 ---
 
 <Base title="Domů">
-  <h1>Články</h1>
-  <ul>
+  <h1 class="page-title">Čerstvá porce cynismu</h1>
+  <ul class="article-list">
     {
       articles.map((a) => (
-        <li>
+        <li class="article-card">
           <a href={`/clanky/${a.slug}`}>
             <h2>{a.title}</h2>
             {a.brief && <p>{a.brief}</p>}
