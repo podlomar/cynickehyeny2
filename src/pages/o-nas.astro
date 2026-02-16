@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import { db } from "../db";
+import { authors } from "../db/schema";
+
+const allAuthors = db.select().from(authors).all();
+---
+
+<Base title="O nás">
+  <h1 class="page-title">O nás</h1>
+
+  <div class="intro">
+    <p>Jsme skupinka přátel, kterou jednou kdosi ve víru vášnivé diskuse nazval cynickými hyenami. Důvod prohlášení už zmizel v hlubinách dějin, ale pojmenování nám zůstalo.</p>
+    <p>Během koronavirových lockdownů už nás přestalo bavit číst zprávy, protože v nich nebylo nic jiného než covid. Tak jsme se rozhodli udělat si vlastní (s blackjackem a s děvkama). Formou mailového newsletteru – a nově i vlastního webu – posíláme shrnutí a komentář zajímavostí, co se stalo ve světě a vy jste to možná nezaznamenali.</p>
+    <p>Nikdo z nás není novinář, nečekejte od nás tedy články odpovídající dobré žurnalistické praxi nebo nedejbože etice. Naše textíky by se spíš daly přirovnat k tomu, co vám povíme, když nám koupíte pivo v hospodě.</p>
+  </div>
+
+  <div class="authors">
+    {allAuthors.map((author) => (
+      <div class="author-card">
+        {author.avatar && (
+          <img
+            class="author-avatar"
+            src={author.avatar}
+            alt={`Hyena ${author.name}`}
+          />
+        )}
+        <div class="author-body">
+          <h2>Hyena {author.name}</h2>
+          {author.bio && <p>{author.bio}</p>}
+        </div>
+      </div>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page-title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro {
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .intro p {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+  }
+
+  .authors {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .author-card {
+    display: flex;
+    gap: 1.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+  }
+
+  .author-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .author-body h2 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .author-body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .author-card {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+</style>

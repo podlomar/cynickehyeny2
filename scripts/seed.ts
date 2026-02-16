@@ -11,7 +11,7 @@ db.insert(authors).values([
     name: 'Péťa',
     email: 'petra.pech@post.cz',
     bio: 'Ve volném čase spisovatelka sci-fi, která se profesně zabývá špičkovými technologiemi a jejich právní ochranou. Mezi její speciality patří sledování politiky různých zemí, o které byste si neopřeli kolo. A byly to hlavně její komentáře ohledně těchto zemí, které vedly k založení Hyen. Také nám píše o problematice ženských práv, práv sexuálních menšin atp. Je vedoucí členkou detašovaného pracoviště Velká Británie.',
-    avatar: 'data/avatars/peta.jpg',
+    avatar: '/avatars/peta.jpg',
     passwordHash: '',
   },
   {
@@ -19,7 +19,7 @@ db.insert(authors).values([
     name: 'Lenka',
     email: 'lweingartova@gmail.com',
     bio: 'Prapůvodce projektu a šéfredaktorka Hyen. Lingvistka, která dělá do řečových technologií, čte sci-fi a užívá si novoty. V poslední době jede na vlně AI a ráda o tom všude vypráví. Upravuje ostatním hyenám jejich články, kontroluje jestli dávají smysl a píše všechny naše úvodníky.',
-    avatar: 'data/avatars/lenka.jpg',
+    avatar: '/avatars/lenka.jpg',
     passwordHash: '',
   },
   {
@@ -27,7 +27,7 @@ db.insert(authors).values([
     name: 'Martin',
     email: 'podlouckymartin@gmail.com',
     bio: 'Příležitostná nepravidelná hyena. Vývojář a lektor programování, rád píše o matfyzáckých tématech a o samotné podstatě jsoucna. Pohání ho vražedná touha rozumět hlubinám lidské duše a světu kolem nás. Je náš hlavní technický mozek, tvůrce webu a vůbec všech IT věcí okolo.',
-    avatar: 'data/avatars/martin.jpg',
+    avatar: '/avatars/martin.jpg',
     passwordHash: '',
   },
   {
@@ -35,7 +35,7 @@ db.insert(authors).values([
     name: 'Flad',
     email: 'flad.scot@gmail.com',
     bio: 'Flad se přes den živí jako obyčejný, nudný, nezajímavý bankovní úředník, a po večerech se baví hrou na rozladěné ukulele a pádlovaním v obskurních amatérských klubech vodních sportů. Byť je klíčovým členem naší skotské sekce, žil pár let v Londýně, kde se naučil německy. A to dost na to, aby tím teď otravoval zbytek redakce psaním článků s německými zdroji. Je zastáncem svobody slova a otevřené novinařiny, proto se snaží pravidelně psát o útocích na svobodu tisku.',
-    avatar: 'data/avatars/flad.jpg',
+    avatar: '/avatars/flad.jpg',
     passwordHash: '',
   },
   {
@@ -43,7 +43,7 @@ db.insert(authors).values([
     name: 'Petr',
     email: 'master.ex@volny.cz',
     bio: 'Petr učí matematiku, statistiku a matematickou statistiku prospektivní programátory a další lidi, co jdou zrovna kolem. Ve volných chvílích se věnuje muzice, skautům, šifrám a počítačovým erpégéčkům. Zajímá se o školství, politická témata a pivo.',
-    avatar: 'data/avatars/petr.jpg',
+    avatar: '/avatars/petr.jpg',
     passwordHash: '',
   },
 ]).run();
