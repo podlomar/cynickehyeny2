@@ -13,6 +13,7 @@ export async function listArticles() {
       title: articles.title,
       lead: articles.lead,
       authorName: authors.name,
+      authorAvatar: authors.avatar,
       publishedAt: articles.publishedAt,
       coverImage: articles.coverImage,
     })
@@ -30,6 +31,7 @@ export async function getArticleMeta(slug: string) {
       title: articles.title,
       lead: articles.lead,
       authorName: authors.name,
+      authorAvatar: authors.avatar,
       publishedAt: articles.publishedAt,
       coverImage: articles.coverImage,
       readingTime: articles.readingTime,

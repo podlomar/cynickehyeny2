@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getArticleMeta, getArticleContent } from "../../lib/articles";
+import { marked } from "marked";
 
 const { slug } = Astro.params;
 const article = await getArticleMeta(slug!);
@@ -18,15 +19,24 @@ const htmlContent = await getArticleContent(article.slug);
   ogImage={article.coverImage}
 >
   <article>
+    {article.coverImage && (
+      <img src={article.coverImage} alt={article.title} class="article-cover" />
+    )}
     <div class="article-header">
       <h1>{article.title}</h1>
+      {article.lead && (
+        <div class="article-lead" set:html={marked.parseInline(article.lead)} />
+      )}
       <div class="article-meta">
+        {article.authorAvatar && (
+          <img src={article.authorAvatar} alt={article.authorName ?? ""} class="author-avatar" />
+        )}
+        {article.authorName && <span>{article.authorName}</span>}
         {article.publishedAt && (
           <time datetime={article.publishedAt}>
             {new Date(article.publishedAt).toLocaleDateString("cs-CZ")}
           </time>
         )}
-        {article.authorName && <span>{article.authorName}</span>}
         {article.readingTime && <span>{article.readingTime} min čtení</span>}
       </div>
     </div>
@@ -35,6 +45,14 @@ const htmlContent = await getArticleContent(article.slug);
 </Base>
 
 <style>
+  .article-cover {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+  }
+
   .article-header {
     margin-bottom: 2rem;
     padding-bottom: 1.5rem;
@@ -49,11 +67,31 @@ const htmlContent = await getArticleContent(article.slug);
     margin-bottom: 0.75rem;
   }
 
+  .article-lead {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .article-lead :global(a) {
+    color: var(--accent);
+    text-decoration-color: var(--accent-dim);
+  }
+
   .article-meta {
     display: flex;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 0.75rem;
     color: var(--text-muted);
     font-size: 0.85rem;
+  }
+
+  .author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
   }
 
   /* :global() needed because set:html content is not scoped */

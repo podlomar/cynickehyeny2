@@ -1,9 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import { listArticles } from "../lib/articles";
-import { marked } from "marked";
-
 const articles = await listArticles();
+
+function stripMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_~`]/g, '');
+}
 ---
 
 <Base title="Domů">
@@ -18,9 +22,12 @@ const articles = await listArticles();
             )}
             <div class="article-content">
               <h2>{a.title}</h2>
-              {a.lead && <div class="article-lead" set:html={marked.parseInline(a.lead)} />}
+              {a.lead && <p class="article-lead">{stripMarkdown(a.lead)}</p>}
               <div class="article-meta">
-                {a.authorName && <span>{a.authorName}</span>}
+                {a.authorAvatar && (
+                  <img src={a.authorAvatar} alt={a.authorName ?? ""} class="author-avatar" />
+                )}
+                {a.authorName && <span class="author-name">{a.authorName}</span>}
                 {a.publishedAt && (
                   <time datetime={a.publishedAt}>
                     {new Date(a.publishedAt).toLocaleDateString("cs-CZ")}
@@ -67,6 +74,7 @@ const articles = await listArticles();
     color: inherit;
     display: flex;
     flex-direction: column;
+    height: 100%;
   }
 
   .article-cover {
@@ -100,17 +108,26 @@ const articles = await listArticles();
     overflow: hidden;
   }
 
-  .article-lead :global(a) {
-    color: var(--text-muted);
-    text-decoration: underline;
-  }
-
   .article-meta {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--text-muted);
     font-size: 0.8rem;
     margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .author-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .author-name {
+    margin-right: 0.5rem;
   }
 
   @media (max-width: 600px) {
