@@ -29,12 +29,8 @@ export async function getArticleMeta(slug: string) {
       title: articles.title,
       lead: articles.lead,
       authorName: authors.name,
-      category: articles.category,
-      tags: articles.tags,
       publishedAt: articles.publishedAt,
-      folderPath: articles.folderPath,
       coverImage: articles.coverImage,
-      leadImage: articles.leadImage,
       readingTime: articles.readingTime,
     })
     .from(articles)
@@ -44,8 +40,8 @@ export async function getArticleMeta(slug: string) {
   return rows[0] ?? null;
 }
 
-export async function getArticleContent(folderPath: string, slug: string): Promise<string> {
-  const mdPath = path.join(process.cwd(), folderPath, 'index.md');
+export async function getArticleContent(slug: string): Promise<string> {
+  const mdPath = path.join(process.cwd(), 'data', 'articles', slug, 'index.md');
   let markdown = await fs.readFile(mdPath, 'utf-8');
 
   // Rewrite relative image paths to the asset-serving API route

@@ -54,11 +54,8 @@ db.insert(articles).values({
   lead: 'Úvodní článek blogu – co vás čeká a nemine.',
   newsletter: 'full' as const,
   authorId: 'lenka',
-  category: 'blog',
-  tags: ['blog', 'úvod'],
   draft: false,
   publishedAt: '2026-02-15T00:00:00Z',
-  folderPath: 'data/articles/prvni-clanek',
   readingTime: 1,
 }).run();
 

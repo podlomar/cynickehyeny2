@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "cf9de546-dd94-471e-85d8-8ed12f0af041",
+  "id": "5cea4279-623d-45d7-8109-f88928b0b3be",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "articles": {
@@ -42,21 +42,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "category": {
-          "name": "category",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "tags": {
-          "name": "tags",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": "'[]'"
-        },
         "draft": {
           "name": "draft",
           "type": "integer",
@@ -72,22 +57,8 @@
           "notNull": false,
           "autoincrement": false
         },
-        "folder_path": {
-          "name": "folder_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
         "cover_image": {
           "name": "cover_image",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "lead_image": {
-          "name": "lead_image",
           "type": "text",
           "primaryKey": false,
           "notNull": false,

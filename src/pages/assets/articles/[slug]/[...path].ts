@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { getArticleMeta } from '../../../../lib/articles';
 import { getMimeType } from '../../../../lib/mime';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
@@ -8,10 +7,7 @@ export const GET: APIRoute = async ({ params }) => {
   const { slug, path: assetPath } = params;
   if (!slug || !assetPath) return new Response('Not found', { status: 404 });
 
-  const article = await getArticleMeta(slug);
-  if (!article) return new Response('Not found', { status: 404 });
-
-  const baseDir = path.resolve(process.cwd(), article.folderPath);
+  const baseDir = path.resolve(process.cwd(), 'data', 'articles', slug);
   const filePath = path.resolve(baseDir, assetPath);
 
   if (!filePath.startsWith(baseDir)) {

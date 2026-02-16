@@ -9,13 +9,13 @@ if (!article) {
   return Astro.redirect("/404");
 }
 
-const htmlContent = await getArticleContent(article.folderPath, article.slug);
+const htmlContent = await getArticleContent(article.slug);
 ---
 
 <Base
   title={article.title}
   description={article.lead}
-  ogImage={article.leadImage}
+  ogImage={article.coverImage}
 >
   <article>
     <div class="article-header">
