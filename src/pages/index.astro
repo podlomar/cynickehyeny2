@@ -1,15 +1,27 @@
 ---
-const now = new Date().toLocaleString('cs-CZ');
+import Base from "../layouts/Base.astro";
+import { listArticles } from "../lib/articles";
+
+const articles = await listArticles();
 ---
 
-<html lang="cs">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cynické hyeny</title>
-  </head>
-  <body>
-    <h1>Cynické hyeny</h1>
-    <p>Server time: {now}</p>
-  </body>
-</html>
+<Base title="Domů">
+  <h1>Články</h1>
+  <ul>
+    {
+      articles.map((a) => (
+        <li>
+          <a href={`/clanky/${a.slug}`}>
+            <h2>{a.title}</h2>
+            {a.brief && <p>{a.brief}</p>}
+            {a.publishedAt && (
+              <time datetime={a.publishedAt}>
+                {new Date(a.publishedAt).toLocaleDateString("cs-CZ")}
+              </time>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

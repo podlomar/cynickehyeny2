@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  description?: string | null;
+  ogImage?: string | null;
+}
+
+const { title, description, ogImage } = Astro.props;
+---
+
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Cynické hyeny</title>
+    {description && <meta name="description" content={description} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+  </head>
+  <body>
+    <header>
+      <nav><a href="/">Cynické hyeny</a></nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getArticleMeta, getArticleContent } from "../../lib/articles";
+
+const { slug } = Astro.params;
+const article = await getArticleMeta(slug!);
+
+if (!article) {
+  return Astro.redirect("/404");
+}
+
+const htmlContent = await getArticleContent(article.folderPath, article.slug);
+---
+
+<Base
+  title={article.title}
+  description={article.metaDescription ?? article.brief}
+  ogImage={article.ogImage}
+>
+  <article>
+    <h1>{article.title}</h1>
+    {
+      article.publishedAt && (
+        <time datetime={article.publishedAt}>
+          {new Date(article.publishedAt).toLocaleDateString("cs-CZ")}
+        </time>
+      )
+    }
+    {article.author && <p>Autor: {article.author}</p>}
+    {article.readingTime && <p>Čtení: {article.readingTime} min</p>}
+    <div set:html={htmlContent} />
+  </article>
+</Base>

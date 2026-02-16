@@ -10,5 +10,13 @@ dist/
 # AI agents
 .claude/
 
+# SQLite database (runtime state)
+data/db.sqlite
+data/db.sqlite-wal
+data/db.sqlite-shm
+
+# Local testing data
+data/
+
 # Editor and OS local files
 .vscode/
